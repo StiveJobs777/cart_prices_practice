@@ -1,4 +1,4 @@
-const { createCart, addItem, removeItem} = require("../src/cart");
+const { createCart, addItem, removeItem, countItems } = require("../src/cart");
 
 describe("createCart", () => {
   test("возвращает пустой массив", () => {
@@ -30,6 +30,30 @@ describe("addItem", () => {
   });
 });
 
-discribe('removeItem', () => {
-    
-})
+describe("removeItem", () => {
+  test("удаляет товар по id", () => {
+    const book = { id: 1, title: "book", price: 100, quantity: 1 };
+    const pen = { id: 2, title: "pen", price: 10, quantity: 1 };
+
+    let cart = createCart();
+    cart = addItem(cart, book);
+    cart = addItem(cart, pen);
+
+    const result = removeItem(cart, 1);
+
+    expect(result).toHaveLength(1);
+    expect(result[0]).toEqual(pen);
+    expect(result.find((i) => i.id === 1)).toBeUndefined();
+  });
+});
+
+describe("countItems", () => {
+  test("считает общее количество единиц", () => {
+    const items = [
+      { id: 1, title: "book", price: 100, quantity: 1 },
+      { id: 2, title: "pen", price: 10, quantity: 3 },
+    ];
+
+    expect(countItems(items)).toBe(4);
+  });
+});
